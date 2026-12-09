@@ -34,7 +34,8 @@ const { chromium } = require("playwright");
     }
 
     await toggle.click();
-    await page.mouse.click(5, 150);
+    // Click well below the dropdown so the test target is unambiguously outside it.
+    await page.mouse.click(380, 800);
     if (await toggle.getAttribute("aria-expanded") !== "false") {
       throw new Error("Outside click did not close the menu");
     }
