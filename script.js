@@ -31,12 +31,16 @@ if (menuButton && navigation) {
     }
   });
 
-  document.addEventListener("click", (event) => {
+  // Capture outside interactions before nested page handlers can stop propagation.
+  document.addEventListener("pointerdown", (event) => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    if (isOpen && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+    const clickedInsideNavigation = navigation.contains(event.target);
+    const clickedToggle = menuButton.contains(event.target);
+
+    if (isOpen && !clickedInsideNavigation && !clickedToggle) {
       closeMenu();
     }
-  });
+  }, true);
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 640) closeMenu();
