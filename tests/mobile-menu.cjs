@@ -10,6 +10,9 @@ const { chromium } = require("playwright");
     const response = await page.goto("https://michael-coker-dev.github.io/michael-coker-portfolio/", { waitUntil: "networkidle", timeout: 60000 });
     if (!response || !response.ok()) throw new Error(`Live site returned HTTP ${response?.status() ?? "no response"}`);
 
+    const homepageTheme = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+    if (homepageTheme !== "#f7faff") throw new Error("Homepage does not use the white and blue theme: " + homepageTheme);
+
     const toggle = page.locator(".menu-toggle");
     const nav = page.locator(".nav");
     await toggle.waitFor({ state: "visible" });
