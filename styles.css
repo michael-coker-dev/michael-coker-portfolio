@@ -187,3 +187,6 @@ html,body{background:#f7faff;color:#14213d}body{background:linear-gradient(180de
 .process-step{border-color:#cbdaf0}.process-step>span{color:#2457c5}
 .contact-section{background:linear-gradient(135deg,#2457c5,#173f98);border-color:#2457c5;text-align:center}.contact-inner{align-items:center}.contact-inner .eyebrow{color:#dce9ff}.contact-inner h2{color:#fff}.contact-inner>p{color:#e2ecff}.contact-foot{color:#d4e3ff}
 @media(max-width:640px){.nav{background:#fff;color:#14213d;border-color:#dce7f7;box-shadow:0 12px 24px #1941821f}.menu-toggle span{background:#2457c5}}
+
+/* Keep decorative elements from creating sideways scroll on narrow screens */
+html,body{width:100%;max-width:100%;overflow-x:clip}
