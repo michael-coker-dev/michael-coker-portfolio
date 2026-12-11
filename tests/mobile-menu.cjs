@@ -40,9 +40,27 @@ const { chromium } = require("playwright");
       throw new Error("Outside click did not close the menu");
     }
 
+    const caseStudyResults = [];
+    for (const path of ["/exnya.html", "/fund-grow.html"]) {
+      const caseResponse = await page.goto("https://michael-coker-dev.github.io/michael-coker-portfolio" + path, { waitUntil: "networkidle", timeout: 60000 });
+      if (!caseResponse || !caseResponse.ok()) throw new Error(path + " returned HTTP " + (caseResponse?.status() ?? "no response"));
+      const details = await page.evaluate(() => ({
+        title: document.title,
+        background: getComputedStyle(document.body).backgroundColor,
+        scrollWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+        stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes("case-study.css"))
+      }));
+      if (!details.title) throw new Error(path + " has no document title");
+      if (details.scrollWidth > details.viewportWidth) throw new Error(path + " has horizontal overflow at 390px");
+      if (details.background !== "rgb(11, 16, 32)") throw new Error(path + " does not match the portfolio dark background: " + details.background);
+      if (!details.stylesheet) throw new Error(path + " did not load case-study.css");
+      caseStudyResults.push({ path, status: caseResponse.status(), title: details.title, background: details.background, horizontalOverflow: false, stylesheetLoaded: true });
+    }
+
     const iconColor = await toggle.locator("span").first().evaluate(el => getComputedStyle(el).backgroundColor);
     if (failures.length) throw new Error("Browser errors: " + failures.join("; "));
-    console.log(JSON.stringify({ result: "PASS", status: response.status(), viewport: "390x844", horizontalOverflow: false, escapeClosesAndReturnsFocus: true, navLinkCloses: true, outsideClickCloses: true, hamburgerBarColor: iconColor, pageErrors: failures }, null, 2));
+    console.log(JSON.stringify({ result: "PASS", status: response.status(), viewport: "390x844", homepage: { horizontalOverflow: false, escapeClosesAndReturnsFocus: true, navLinkCloses: true, outsideClickCloses: true }, caseStudies: caseStudyResults, hamburgerBarColor: iconColor, pageErrors: failures }, null, 2));
   } catch (error) {
     console.error(JSON.stringify({ result: "FAIL", error: error.message, pageErrors: failures }, null, 2));
     process.exitCode = 1;
