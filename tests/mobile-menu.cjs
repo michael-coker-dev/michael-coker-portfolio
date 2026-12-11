@@ -17,6 +17,8 @@ const { chromium } = require("playwright");
       throw new Error("Horizontal overflow detected at 390px");
     }
 
+    const iconColor = await toggle.locator("span").first().evaluate(el => getComputedStyle(el).backgroundColor);
+
     await toggle.click();
     if (await toggle.getAttribute("aria-expanded") !== "true" || !(await nav.evaluate(el => el.classList.contains("open")))) {
       throw new Error("Hamburger did not open navigation or update aria-expanded");
@@ -46,19 +48,19 @@ const { chromium } = require("playwright");
       if (!caseResponse || !caseResponse.ok()) throw new Error(path + " returned HTTP " + (caseResponse?.status() ?? "no response"));
       const details = await page.evaluate(() => ({
         title: document.title,
-        background: getComputedStyle(document.body).backgroundColor,
+        background: getComputedStyle(document.documentElement).backgroundColor,
+        theme: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),
         scrollWidth: document.documentElement.scrollWidth,
         viewportWidth: window.innerWidth,
         stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes("case-study.css"))
       }));
       if (!details.title) throw new Error(path + " has no document title");
       if (details.scrollWidth > details.viewportWidth) throw new Error(path + " has horizontal overflow at 390px");
-      if (details.background !== "rgb(11, 16, 32)") throw new Error(path + " does not match the portfolio dark background: " + details.background);
+      if (details.theme !== "#f7faff") throw new Error(path + " does not use the white and blue theme: " + details.theme);
       if (!details.stylesheet) throw new Error(path + " did not load case-study.css");
       caseStudyResults.push({ path, status: caseResponse.status(), title: details.title, background: details.background, horizontalOverflow: false, stylesheetLoaded: true });
     }
 
-    const iconColor = await toggle.locator("span").first().evaluate(el => getComputedStyle(el).backgroundColor);
     if (failures.length) throw new Error("Browser errors: " + failures.join("; "));
     console.log(JSON.stringify({ result: "PASS", status: response.status(), viewport: "390x844", homepage: { horizontalOverflow: false, escapeClosesAndReturnsFocus: true, navLinkCloses: true, outsideClickCloses: true }, caseStudies: caseStudyResults, hamburgerBarColor: iconColor, pageErrors: failures }, null, 2));
   } catch (error) {
