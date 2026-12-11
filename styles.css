@@ -165,3 +165,25 @@ a{overflow-wrap:anywhere}
 @media(max-width:640px){
   .nav{z-index:20;background:#101a2df7;color:#dbe6f8;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(0,0,0,.24)}
 }
+
+/* Final portfolio identity: clean white and blue */
+:root{color-scheme:light;--bg:#f7faff;--panel:#fff;--panel2:#edf4ff;--text:#14213d;--muted:#52627d;--line:rgba(35,83,155,.16);--blue:#2457c5;--cyan:#5598ed;--gold:#2457c5;--font:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif}
+html,body{background:#f7faff;color:#14213d}body{background:linear-gradient(180deg,#fff,#f5f8ff)}
+.page-glow{display:block;opacity:.08}.page-glow-one{background:#3978df}.page-glow-two{background:#8bb9ff}
+.site-header{border-color:#dce7f7}.brand,.site-footer .brand{color:#14213d}.brand-mark{background:linear-gradient(135deg,#3978df,#2457c5);color:#fff;box-shadow:none}.brand-dot{color:#3978df}
+.nav{color:#52627d}.nav a:not(.nav-cta):hover{color:#2457c5}.nav-cta{border:1px solid #2457c5;color:#2457c5;background:#fff}.nav-cta:hover{background:#2457c5;color:#fff}
+.menu-toggle{border:1px solid #cbdaf0;background:#fff}.menu-toggle span{background:#2457c5}.menu-toggle:focus-visible{outline-color:#2457c5}
+.eyebrow{color:#54709b}.status-dot{background:#3978df;box-shadow:0 0 0 5px #3978df20}.hero h1{color:#14213d}.gradient-text{background:linear-gradient(100deg,#2457c5,#5598ed);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-lead{color:#52627d}.hero-meta{color:#71809a}
+.button{border-radius:6px}.button-primary{background:linear-gradient(110deg,#3978df,#2457c5);color:#fff;box-shadow:0 10px 25px #2457c52e}.button-primary:hover{background:#1947aa}.button-quiet{border:1px solid #c8d8ef;color:#2457c5;background:#fff}.button-quiet:hover{background:#edf4ff}
+.orbit{border-color:#2457c52e}.art-card{background:linear-gradient(145deg,#fff,#edf4ff);border:1px solid #d9e6f8;box-shadow:0 24px 60px #204a8c1f}.art-label,.code-muted{color:#8191aa}.code-art{color:#243653}.code-purple{color:#7655bd}.code-blue{color:#2457c5}.code-yellow{color:#a66b16}.code-green{color:#23835e}.art-card-footer{border-color:#dce7f7;color:#687b98}
+.floating-chip{background:#fff;border:1px solid #d9e6f8;box-shadow:0 12px 30px #204a8c1f;color:#14213d}.floating-chip small{color:#657894}.chip-icon{background:#edf4ff;color:#2457c5}
+.trust-strip{border-color:#dce7f7}.trust-strip>span,.project-note,.site-footer{color:#71809a}.trust-strip b{color:#425674}.trust-strip i{background:#6b98df}
+.section-heading h2,.about-copy h2,.project-info h3,.service-card h3,.process-step h3{color:#14213d}.section-heading>p,.project-info>p:not(.project-note),.service-card p,.process-step p{color:#61718b}
+.project-card{background:#fff;border:1px solid #dce7f7;box-shadow:0 8px 28px #1f468214}.project-card:hover{border-color:#83a9e6;box-shadow:0 14px 34px #1f46821a}.exnya-visual{background:linear-gradient(135deg,#eaf2ff,#dce9ff)}.fund-visual{background:linear-gradient(135deg,#eef5ff,#e0ebfb)}.mock-window,.fund-window{box-shadow:0 14px 35px #172f561f}
+.project-topline,.project-year{color:#71809a}.tag-list span,.tool-row span{border-color:#dce7f7;color:#425674;background:#f5f8ff}.text-link{color:#2457c5}.text-link:hover{color:#163f9d}
+.practice-panel{border:1px solid #dce7f7;background:#f0f5ff}.practice-links a{border:1px solid #dce7f7;background:#fff;color:#14213d}.practice-links small{color:#61718b}.practice-links a>span:last-child{color:#2457c5}
+.services-section{background:#edf4ff;border-color:#dce7f7}.service-card{border:1px solid #dce7f7;background:#fff}.service-icon{background:#edf4ff;color:#2457c5}.service-number{color:#8a9bb5}
+.about-panel{background:linear-gradient(135deg,#2457c5,#173f98);border:0;box-shadow:0 14px 35px #2457c529}.about-mark{color:#ffffff2e}.about-mark span{color:#ffffff59}.about-copy .eyebrow{color:#dce9ff}.about-copy h2{color:#fff}.about-copy p{color:#e2ecff}.tool-row span{border-color:#ffffff47;background:#ffffff1a;color:#fff}
+.process-step{border-color:#cbdaf0}.process-step>span{color:#2457c5}
+.contact-section{background:linear-gradient(135deg,#2457c5,#173f98);border-color:#2457c5;text-align:center}.contact-inner{align-items:center}.contact-inner .eyebrow{color:#dce9ff}.contact-inner h2{color:#fff}.contact-inner>p{color:#e2ecff}.contact-foot{color:#d4e3ff}
+@media(max-width:640px){.nav{background:#fff;color:#14213d;border-color:#dce7f7;box-shadow:0 12px 24px #1941821f}.menu-toggle span{background:#2457c5}}
