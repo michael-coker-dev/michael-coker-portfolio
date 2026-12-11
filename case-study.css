@@ -90,3 +90,12 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition-duration:.01ms!important}
 }
+
+/* Final portfolio identity: clean white and blue */
+:root{color-scheme:light;--bg:#f7faff;--panel:#fff;--panel2:#edf4ff;--text:#14213d;--muted:#52627d;--line:rgba(35,83,155,.16);--blue:#2457c5;--accent:#5598ed}
+html{background:#f7faff}body{background:linear-gradient(180deg,#fff,#f5f8ff);color:#14213d}.top,.section,.foot{border-color:#dce7f7}
+.brand{color:#14213d}.brand b{background:linear-gradient(110deg,#3978df,#2457c5);color:#fff}.back{color:#2457c5;border-color:#cbdaf0;background:#fff}.back:hover{background:#2457c5;color:#fff}
+.eyebrow{color:#54709b}.hero h1,.section h2,.panel h3{color:#14213d}.grad{color:#2457c5}.lead,.section p,.section li{color:#52627d}
+.tags span{color:#425674;border-color:#dce7f7;background:#f5f8ff}.btn{background:linear-gradient(110deg,#3978df,#2457c5);color:#fff}.btn:hover{background:#1947aa;color:#fff}.btn.secondary{background:#fff;border:1px solid #cbdaf0;color:#2457c5}.btn.secondary:hover{background:#edf4ff;color:#1947aa}
+.preview{background:linear-gradient(145deg,#fff,#edf4ff);border-color:#dce7f7;box-shadow:0 18px 45px #204a8c1f;color:#14213d}.preview-head{color:#425674;border-color:#dce7f7}.preview-head b{color:#2457c5!important}.pill{background:#e8f0ff;color:#42659b}.balance small,.stat small{color:#687b98}.balance strong,.stat b{color:#14213d}.stat{background:#f5f8ff;border-color:#dce7f7}
+.panel{background:#fff;border-color:#dce7f7}.notice{background:#edf4ff;border-color:#cbdaf0;color:#425674}.foot{color:#71809a}.foot a{color:#2457c5}.foot a:hover{color:#163f9d}a:focus-visible{outline-color:#2457c5}
